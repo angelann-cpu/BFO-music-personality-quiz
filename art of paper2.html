@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>BFO Chamber Series · The Art of Paper – Concert Personality Quiz</title>
+
+<!-- 高级复古字体（需要联网时才会加载） -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: "Libre Baskerville", "Times New Roman", serif;
+    color: #f4e9dc;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    background: #000 url("background.jpg") center center / cover no-repeat fixed;
+  }
+
+  /* 暗度 40% 的背景遮罩 + 轻微渐变，让文字更清晰 */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(circle at top, rgba(0,0,0,0.35), transparent 45%),
+      linear-gradient(to bottom, rgba(0,0,0,0.55), rgba(0,0,0,0.85));
+    mix-blend-mode: multiply;
+    filter: brightness(0.6);
+    z-index: -2;
+  }
+
+  /* 轻微的金色颗粒噪点，让画面更像老照片质感 */
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image:
+      radial-gradient(circle at 20% 20%, rgba(255, 228, 173, 0.08), transparent 55%),
+      radial-gradient(circle at 80% 80%, rgba(255, 240, 210, 0.06), transparent 60%);
+    mix-blend-mode: soft-light;
+    pointer-events: none;
+    z-index: -1;
+  }
+
+  /* 少量、很克制的音乐符号飘动（不要太可爱） */
+  .note {
+    position: fixed;
+    font-size: 22px;
+    opacity: 0.22;
+    color: #f2ddaa;
+    pointer-events: none;
+    animation: float-note 24s linear infinite;
+    filter: blur(0.2px);
+  }
+  .note:nth-child(1) { left: 10%; animation-delay: 0s; }
+  .note:nth-child(2) { left: 48%; animation-delay: 6s; animation-duration: 28s; }
+  .note:nth-child(3) { left: 82%; animation-delay: 12s; animation-duration: 26s; }
+
+  @keyframes float-note {
+    0%   { transform: translateY(110vh); opacity: 0; }
+    10%  { opacity: 0.22; }
+    50%  { transform: translateY(40vh); opacity: 0.26; }
+    90%  { opacity: 0.18; }
+    100% { transform: translateY(-20vh); opacity: 0; }
+  }
+
+  .card {
+    position: relative;
+    width: 96%;
+    max-width: 1120px;
+    padding: 26px 42px 26px;
+    border-radius: 28px;
+    background: linear-gradient(
+      135deg,
+      rgba(15, 9, 4, 0.90),
+      rgba(24, 14, 7, 0.94)
+    );
+    box-shadow:
+      0 32px 70px rgba(0, 0, 0, 0.8),
+      0 0 0 1px rgba(175, 137, 82, 0.55);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    overflow: hidden;
+    animation: card-in 0.6s ease-out;
+  }
+
+  .card::before {
+    content: "";
+    position: absolute;
+    inset: 14px;
+    border-radius: 22px;
+    border: 1px solid rgba(255, 247, 222, 0.18);
+    box-shadow:
+      inset 0 0 0 1px rgba(126, 95, 52, 0.35),
+      0 0 55px rgba(0, 0, 0, 0.7);
+    pointer-events: none;
+  }
+
+  @keyframes card-in {
+    from { opacity: 0; transform: translateY(28px) scale(0.96); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .top-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 18px;
+    margin-bottom: 12px;
+  }
+
+  .title-block h1 {
+    font-family: "Cormorant Garamond", "Times New Roman", serif;
+    font-size: 30px;
+    letter-spacing: 0.04em;
+    margin: 6px 0 4px;
+    text-transform: uppercase;
+  }
+
+  .title-block p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.5;
+    color: #d8c7ae;
+    max-width: 540px;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 11px;
+    border-radius: 999px;
+    border: 1px solid rgba(214, 177, 112, 0.7);
+    background: radial-gradient(circle at top left, rgba(58, 38, 18, 0.95), rgba(24, 14, 7, 0.96));
+    font-family: "Cormorant Garamond", serif;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #f2ddaa;
+  }
+
+  .series-chip {
+    font-size: 11px;
+    padding: 5px 13px;
+    border-radius: 999px;
+    border: 1px solid rgba(206, 172, 115, 0.7);
+    background: linear-gradient(135deg, rgba(85, 55, 28, 0.96), rgba(39, 24, 12, 0.96));
+    color: #f7e9c9;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .hero-center {
+    text-align: left;
+    margin-top: 8px;
+    margin-bottom: 10px;
+  }
+
+  .hero-marker {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    border: 1px solid rgba(187, 154, 104, 0.8);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #f1dfb8;
+    background: radial-gradient(circle at 0 0, rgba(120, 77, 35, 0.85), rgba(32, 20, 11, 0.95));
+  }
+
+  .hero-title {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 22px;
+    margin: 8px 0 4px;
+    letter-spacing: 0.04em;
+  }
+
+  .hero-sub {
+    margin: 0;
+    font-size: 13px;
+    color: #ddccb2;
+    max-width: 640px;
+  }
+
+  .question-title {
+    margin: 22px 0 6px;
+    font-family: "Cormorant Garamond", serif;
+    font-size: 22px;
+  }
+
+  .question-sub {
+    font-size: 13px;
+    color: #d2c0a7;
+    margin-bottom: 14px;
+  }
+
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 12px 0 6px;
+  }
+
+  .option-btn {
+    border-radius: 14px;
+    border: 1px solid rgba(182, 147, 97, 0.7);
+    padding: 11px 17px;
+    background: rgba(20, 12, 7, 0.94);
+    cursor: pointer;
+    font-size: 14px;
+    text-align: left;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    position: relative;
+    overflow: hidden;
+    color: #f4ebdc;
+    transition:
+      transform 0.12s ease-out,
+      box-shadow 0.12s ease-out,
+      border-color 0.12s ease-out,
+      background 0.12s ease-out,
+      filter 0.1s ease-out;
+  }
+
+  .option-btn span.bullet {
+    width: 24px;
+    height: 24px;
+    border-radius: 999px;
+    border: 1px solid rgba(199, 160, 105, 0.9);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    background: radial-gradient(circle at top left, rgba(127, 90, 45, 0.98), rgba(48, 29, 16, 0.98));
+    flex-shrink: 0;
+    color: #ffefc8;
+  }
+  .option-btn span.text { flex: 1; }
+
+  .option-btn::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 12% 0, rgba(214, 173, 104, 0.4), transparent 60%);
+    opacity: 0;
+    transition: opacity 0.18s ease-out;
+  }
+
+  .option-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 12px 26px rgba(0, 0, 0, 0.7);
+    border-color: rgba(224, 182, 113, 0.95);
+    filter: brightness(1.03);
+  }
+  .option-btn:hover::after { opacity: 1; }
+
+  .option-btn.selected {
+    border-color: #e1ba73;
+    background: radial-gradient(circle at top left, rgba(92, 63, 34, 0.98), rgba(36, 22, 12, 0.98));
+    box-shadow:
+      0 0 0 1px rgba(225, 186, 115, 0.9),
+      0 16px 32px rgba(0,0,0,0.85);
+    transform: translateY(-1px) scale(1.01);
+  }
+
+  .micro-feedback {
+    font-size: 12px;
+    color: #ddc8a5;
+    min-height: 20px;
+    margin: 6px 0 4px;
+    opacity: 0;
+    transform: translateY(4px);
+    transition: opacity 0.2s ease-out, transform 0.2s ease-out;
+    font-style: italic;
+  }
+  .micro-feedback.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .bottom-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-top: 14px;
+  }
+
+  .progress-area {
+    flex: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .progress-text {
+    font-size: 11px;
+    color: #c6b49a;
+  }
+  .progress-bar-container {
+    width: 100%;
+    height: 7px;
+    border-radius: 999px;
+    background: rgba(79, 58, 36, 0.9);
+    overflow: hidden;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #f3d58c, #d4a85d);
+    box-shadow: 0 0 14px rgba(242, 214, 142, 0.95);
+    transition: width 0.25s ease-out;
+  }
+
+  .btn-main {
+    border-radius: 999px;
+    border: none;
+    padding: 8px 18px;
+    font-size: 13px;
+    cursor: pointer;
+    background: linear-gradient(135deg, #f0d89b, #c7984a);
+    color: #3b260e;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.85);
+    transition:
+      transform 0.12s ease-out,
+      box-shadow 0.12s ease-out,
+      filter 0.1s ease-out;
+    white-space: nowrap;
+    font-family: "Cormorant Garamond", serif;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .btn-main:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 17px 34px rgba(0, 0, 0, 0.9);
+    filter: brightness(1.03);
+  }
+  .btn-main:active:not(:disabled) {
+    transform: translateY(0) scale(0.97);
+    box-shadow: 0 9px 22px rgba(0, 0, 0, 0.85);
+  }
+  .btn-main:disabled {
+    opacity: 0.5;
+    cursor: default;
+    box-shadow: none;
+    transform: none;
+  }
+
+  .btn-ghost {
+    border-radius: 999px;
+    padding: 6px 14px;
+    border: 1px solid rgba(207, 172, 118, 0.8);
+    background: rgba(30, 19, 11, 0.95);
+    font-size: 11px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #f4e3c8;
+    transition: 0.1s ease-out;
+    white-space: nowrap;
+    font-family: "Cormorant Garamond", serif;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .btn-ghost:hover {
+    background: rgba(51, 31, 18, 0.97);
+    transform: translateY(-1px);
+  }
+
+  .result-header-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    border: 1px solid rgba(219, 178, 113, 0.9);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #f4ddb0;
+    background: radial-gradient(circle at 0 0, rgba(120, 80, 40, 0.96), rgba(37, 22, 12, 0.98));
+  }
+
+  .result-main-title {
+    font-size: 26px;
+    margin: 9px 0 4px;
+    font-weight: 700;
+    color: #ffebc1;
+    font-family: "Cormorant Garamond", serif;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .result-type-pill {
+    display: inline-block;
+    margin-top: 4px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #f1d394, #d1a45a);
+    color: #432714;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  .result-tagline {
+    font-size: 15px;
+    color: #e1cfab;
+    margin: 10px 0 16px;
+    font-weight: 600;
+  }
+
+  .highlight-box {
+    border-radius: 16px;
+    border: 1px solid rgba(219, 178, 113, 0.9);
+    background: rgba(39, 24, 13, 0.96);
+    padding: 11px 14px;
+    font-size: 13px;
+    margin-bottom: 10px;
+    color: #f3e0c0;
+  }
+  .highlight-box strong { color: #f6d792; }
+
+  .tips-title {
+    font-size: 14px;
+    font-weight: 700;
+    margin-top: 14px;
+    margin-bottom: 6px;
+    color: #ffe7b9;
+    font-family: "Cormorant Garamond", serif;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .tips-list {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 13px;
+    color: #e3d2b2;
+  }
+
+  .small-note {
+    font-size: 11px;
+    color: #c9b89a;
+    margin-top: 11px;
+  }
+
+  .footer-line {
+    margin-top: 14px;
+    font-size: 11px;
+    color: #bdaa90;
+    font-style: italic;
+  }
+</style>
+</head>
+<body>
+
+<!-- 少量飘动的音符，克制感 -->
+<div class="note">♩</div>
+<div class="note">♪</div>
+<div class="note">♬</div>
+
+<div class="card">
+  <div id="quiz-root"></div>
+</div>
+
+<script>
+/*
+  四种人格类型：
+  Listener   ：Deep Listener
+  Seeker     ：Pattern Seeker
+  Connector  ：Social Connector
+  Adventurer ：Bold Adventurer
+
+  以下 20 题内容沿用你之前那一版（The Art of Paper 相关），不做改变
+*/
+
+const questions = [
+  {
+    title: "When you first read about “The Art of Paper,” what was your first reaction?",
+    sub: "This concert links Claire Van Vliet’s artist books and George Crumb’s score.",
+    micro: {
+      Listener: "You respond first to the mood and imagery of the description.",
+      Seeker: "You respond first to the concept and how it is structured.",
+      Connector: "You respond first to the idea of being in the room with artists and others.",
+      Adventurer: "You respond first to the promise of something unusual and experimental."
+    },
+    options: [
+      { text: "It sounds like a quiet, layered night I can sink into.", type: "Listener" },
+      { text: "I’m intrigued by how paper, books, and music are being connected.", type: "Seeker" },
+      { text: "I like the idea of talking with musicians about how we experience art.", type: "Connector" },
+      { text: "I’m excited that this doesn’t look like a typical classical concert.", type: "Adventurer" }
+    ]
+  },
+  {
+    title: "How did you first hear about this specific event?",
+    sub: "Be honest – this helps BFO understand how people arrive here.",
+    micro: {
+      Listener: "You often follow trusted spaces and institutions closely.",
+      Seeker: "You often read through newsletters and listings carefully.",
+      Connector: "You often come because someone you know mentioned it.",
+      Adventurer: "You often discover events on platforms that keep changing."
+    },
+    options: [
+      { text: "From the Boston Athenæum or BFO website / calendar.", type: "Listener" },
+      { text: "From an email newsletter or a detailed event listing.", type: "Seeker" },
+      { text: "From a friend, colleague, or teacher who suggested it.", type: "Connector" },
+      { text: "From social media (Instagram, TikTok, etc.) or a random online recommendation.", type: "Adventurer" }
+    ]
+  },
+  {
+    title: "Who are you most likely to attend this concert with?",
+    sub: "Think about your usual concert companion pattern.",
+    micro: {
+      Listener: "You are comfortable being present mostly with yourself.",
+      Seeker: "You like having someone to analyze things with afterwards.",
+      Connector: "You naturally think of this as a shared experience.",
+      Adventurer: "You are open to going with different people each time."
+    },
+    options: [
+      { text: "I’m very happy coming on my own and being quietly present.", type: "Listener" },
+      { text: "One friend or partner who also enjoys thinking about art.", type: "Seeker" },
+      { text: "A small group of friends or family to talk with before and after.", type: "Connector" },
+      { text: "It depends – I might bring a different friend, or even a new person who’s never been.", type: "Adventurer" }
+    ]
+  },
+  {
+    title: "Roughly when do you like to arrive for a concert like this?",
+    sub: "Think of the Art of Paper evening specifically.",
+    micro: {
+      Listener: "You like a buffer of calm before the first note.",
+      Seeker: "You like time to read and orient yourself.",
+      Connector: "You like time to greet people.",
+      Adventurer: "You like landing close to the start, still buzzing."
+    },
+    options: [
+      { text: "20–30 minutes early, to breathe and feel the space settle around me.", type: "Listener" },
+      { text: "15–20 minutes early, so I can read the program and scan the exhibit.", type: "Seeker" },
+      { text: "10–15 minutes early, to say hello to friends or new faces.", type: "Connector" },
+      { text: "Right on time or slightly before – I’m okay with a quick transition from the outside world.", type: "Adventurer" }
+    ]
+  },
+  {
+    title: "Which part of the described program are you most curious about?",
+    sub: "Bach, Crumb, Ruth Crawford Seeger, Caroline von Schleicher-Krähmer...",
+    micro: {
+      Listener: "You gravitate toward pieces that feel lyrical or intimate.",
+      Seeker: "You gravitate toward pieces that seem structurally or historically complex.",
+      Connector: "You gravitate toward music that feels full of human voice and story.",
+      Adventurer: "You gravitate toward the piece that sounds most experimental."
+    },
+    options: [
+      { text: "The Bach selections – I want to hear how they sound in this space.", type: "Listener" },
+      { text: "Ruth Crawford Seeger or Caroline von Schleicher-Krähmer – I want to discover someone new.", type: "Seeker" },
+      { text: "The way the whole program is woven together in dialogue with the exhibit.", type: "Connector" },
+      { text: "George Crumb’s Eleven Echoes of Autumn – I want to hear the extended techniques live.", type: "Adventurer" }
+    ]
+  },
+  {
+    title: "In your ideal listening mode during the concert, you...",
+    sub: "Picture yourself seated at the Art of Paper performance.",
+    micro: {
+      Listener: "You turn inward and let details wash over you.",
+      Seeker: "You track patterns and structures in real time.",
+      Connector: "You stay quietly aware of the people around you.",
+      Adventurer: "You lean into any moment that feels surprising."
+    },
+    options: [
+      { text: "Often close your eyes for a few moments and let the texture of sound sink in.", type: "Listener" },
+      { text: "Follow the score in your mind, or imagine the form unfolding as you listen.", type: "Seeker" },
+      { text: "Notice how other listeners breathe, shift, and react along with you.", type: "Connector" },
+      { text: "Lean forward when something unexpected happens, almost like you’re chasing it.", type: "Adventurer" }
+    ]
+  },
+  {
+    title: "How comfortable are you with experimental sounds like those in Crumb’s Eleven Echoes of Autumn?",
+    sub: "Flute, violin, clarinet, and piano used in unusual ways.",
+    micro: {
+      Listener: "You may need emotional context to feel safe inside experimental sound.",
+      Seeker: "You want to understand the logic behind the experiment.",
+      Connector: "You want someone to acknowledge how unusual it feels in the room.",
+      Adventurer: "You actively enjoy being a little off-balance sonically."
+    },
+    options: [
+      { text: "I’m open, but I appreciate gentle framing to help me settle into it.", type: "Listener" },
+      { text: "I’m quite comfortable if I know something about how it’s put together.", type: "Seeker" },
+      { text: "I’m comfortable if I feel like we’re all discovering it together, audience and artists.", type: "Connector" },
+      { text: "I love it – the stranger it sounds, the more alive I feel.", type: "Adventurer" }
+    ]
+  },
+  {
+    title: "This quiz happens before the concert. What do you mainly want it to do for you?",
+    sub: "Besides being fun, what’s the purpose for you as a listener?",
+    micro: {
+      Listener: "You want a soft landing into the night.",
+      Seeker: "You want a mental map of what you’re walking into.",
+      Connector: "You want to feel seen as a person, not just a seat number.",
+      Adventurer: "You want a playful prompt that sets an open tone."
+    },
+    options: [
+      { text: "Warm me up emotionally so I arrive more present and receptive.", type: "Listener" },
+      { text: "Give me a clearer sense of the concept and how the program is built.", type: "Seeker" },
+      { text: "Help me feel like BFO actually knows and cares about who is coming.", type: "Connector" },
+      { text: "Signal that this event welcomes curiosity, experimentation, and play.", type: "Adventurer" }
+    ]
+  },
+  {
+    title: "How do you usually prefer to learn about a program before it starts?",
+    sub: "Think beyond this event – what’s natural for you?",
+    micro: {
+      Listener: "You like gentle, low-pressure entry points.",
+      Seeker: "You like detailed information you can return to.",
+      Connector: "You like hearing people speak in their own voice.",
+      Adventurer: "You like short, vivid glimpses rather than long explanations."
+    },
+    options: [
+      { text: "A short, poetic description that sets the mood rather than explains everything.", type: "Listener" },
+      { text: "Program notes, essays, or curator statements I can actually read.", type: "Seeker" },
+      { text: "A brief intro talk or video where the artists explain why this matters to them.", type: "Connector" },
+      { text: "A visual teaser (images / short video / social clip) that gives me a feeling more than facts.", type: "Adventurer" }
+    ]
+  },
+  {
+    title: "Where in the room do you imagine yourself sitting for the best experience?",
+    sub: "Assume you can choose freely.",
+    micro: {
+      Listener: "You like a place where you can retreat into focus.",
+      Seeker: "You like to see the whole structure of the event.",
+      Connector: "You like to feel held by the group energy.",
+      Adventurer: "You like angles that surprise you."
+    },
+    options: [
+      { text: "Closer to the front, slightly off to the side, where I can see hands and faces clearly.", type: "Listener" },
+      { text: "Somewhere with a good line of sight to both musicians and surroundings (art, architecture).", type: "Seeker" },
+      { text: "In the middle of the audience, where I can feel the collective atmosphere.", type: "Connector" },
+      { text: "An unusual side or balcony seat that changes the way I perceive sound and space.", type: "Adventurer" }
+    ]
+  },
+  {
+    title: "During the post-concert reception, what would make you feel that your time was truly well spent?",
+    sub: "Think about the combination of music, space, and people.",
+    micro: {
+      Listener: "You value a sense of inner shift or calm.",
+      Seeker: "You value new connections in your thinking.",
+      Connector: "You value new connections with people.",
+      Adventurer: "You value new impulses for future action."
+    },
+    options: [
+      { text: "Feeling a quieter, more grounded version of myself walking out into the city.", type: "Listener" },
+      { text: "Leaving with a few strong ideas or questions I want to explore later.", type: "Seeker" },
+      { text: "Having at least one real conversation with another person about what we heard and saw.", type: "Connector" },
+      { text: "Coming away with concrete ideas about how concerts like this could keep evolving.", type: "Adventurer" }
+    ]
+  },
+  {
+    title: "How likely are you to ask a question or speak up if there’s an open dialogue moment?",
+    sub: "Picture the Q&A or informal conversation with artists.",
+    micro: {
+      Listener: "You might prefer to listen rather than speak.",
+      Seeker: "You might ask one well-formed, specific question.",
+      Connector: "You might speak to connect different people’s experiences.",
+      Adventurer: "You might use the moment to challenge or propose new ideas."
+    },
+    options: [
+      { text: "I prefer to listen, but I value hearing others’ questions.", type: "Listener" },
+      { text: "I might ask one question if I feel it will genuinely deepen the conversation.", type: "Seeker" },
+      { text: "I’d like to share something that connects my experience with others in the room.", type: "Connector" },
+      { text: "I’d love to ask bold questions about format, future projects, or experimentation.", type: "Adventurer" }
+    ]
+  },
+  {
+    title: "If BFO offered a small digital resource before the concert, what would you actually use?",
+    sub: "Be realistic about your own habits.",
+    micro: {
+      Listener: "You like something you can engage with quietly.",
+      Seeker: "You like something that deepens your understanding.",
+      Connector: "You like something that sparks conversation.",
+      Adventurer: "You like something playful and flexible."
+    },
+    options: [
+      { text: "A short playlist to set the mood while I get ready or commute.", type: "Listener" },
+      { text: "A brief PDF or page linking the artworks, composers, and program order.", type: "Seeker" },
+      { text: "A one-minute video where musicians talk about what they’re most excited to share.", type: "Connector" },
+      { text: "An interactive story / quiz like this that I can tap through on my phone.", type: "Adventurer" }
+    ]
+  },
+  {
+    title: "How familiar are you with contemporary or 20th-century music like Crumb or Crawford Seeger?",
+    sub: "Just an honest self-check.",
+    micro: {
+      Listener: "You may need emotional framing more than technical detail.",
+      Seeker: "You enjoy contextual information and lineages.",
+      Connector: "You enjoy stories behind the composers’ lives.",
+      Adventurer: "You enjoy being dropped into new sound worlds."
+    },
+    options: [
+      { text: "Not very familiar – I’ve maybe heard a little, but it’s not part of my regular listening.", type: "Listener" },
+      { text: "Somewhat familiar – I know a few key names and pieces.", type: "Seeker" },
+      { text: "I know some works and I’m curious about the people and communities around them.", type: "Connector" },
+      { text: "I actively seek out 20th/21st-century or experimental music.", type: "Adventurer" }
+    ]
+  },
+  {
+    title: "If you had to choose one main thing you want from the Art of Paper night, it would be…",
+    sub: "Try to pick the answer that feels the most true.",
+    micro: {
+      Listener: "You want a felt experience more than an explained one.",
+      Seeker: "You want to understand how things fit together.",
+      Connector: "You want to feel part of something.",
+      Adventurer: "You want to be moved into a new zone."
+    },
+    options: [
+      { text: "To feel emotionally refreshed or grounded by the atmosphere.", type: "Listener" },
+      { text: "To understand the curatorial connections between the artworks and the music.", type: "Seeker" },
+      { text: "To feel more connected to Boston’s artistic community.", type: "Connector" },
+      { text: "To have at least one moment that flips my idea of what a concert can be.", type: "Adventurer" }
+    ]
+  },
+  {
+    title: "Imagine a friend asks you, “Why this event and not just a playlist at home?”",
+    sub: "Which answer sounds most like you?",
+    micro: {
+      Listener: "You sense there’s a difference between live and not-live.",
+      Seeker: "You sense there’s a difference between curated and random.",
+      Connector: "You sense there’s a difference between alone and together.",
+      Adventurer: "You sense there’s a difference between safe and adventurous."
+    },
+    options: [
+      { text: "Because the specific space, sound, and silence of the room can’t be streamed.", type: "Listener" },
+      { text: "Because someone has carefully designed this sequence of works and I want to experience that design.", type: "Seeker" },
+      { text: "Because I want to be in a room with other people who care about art and ideas.", type: "Connector" },
+      { text: "Because I want an experience that could actually change how I think about music and art.", type: "Adventurer" }
+    ]
+  },
+  {
+    title: "Accessibility is also about emotional and mental pacing.",
+    sub: "Which of these statements feels closest to what you need on concert day?",
+    micro: {
+      Listener: "You need gentle on-ramps.",
+      Seeker: "You need clarity and context.",
+      Connector: "You need signals of welcome.",
+      Adventurer: "You need permission to explore."
+    },
+    options: [
+      { text: "I appreciate a few quiet minutes before things begin so I’m not arriving in a rush.", type: "Listener" },
+      { text: "I appreciate clear information about timing, length, and structure so I can relax.", type: "Seeker" },
+      { text: "I appreciate small gestures (greetings, explanations) that make it clear I belong here.", type: "Connector" },
+      { text: "I appreciate being told I can move a little, react, and be myself without fear of “doing it wrong.”", type: "Adventurer" }
+    ]
+  },
+  {
+    title: "Thinking about the phrase “music personality,” which description feels most like you?",
+    sub: "Even if more than one fits, choose the strongest pull.",
+    micro: {
+      Listener: "You are moved by nuance.",
+      Seeker: "You are moved by pattern.",
+      Connector: "You are moved by relationship.",
+      Adventurer: "You are moved by risk."
+    },
+    options: [
+      { text: "I’m a deep listener – details and atmosphere land very strongly with me.", type: "Listener" },
+      { text: "I’m a pattern seeker – I love tracking structure, reference, and design.", type: "Seeker" },
+      { text: "I’m a connector – I care most about how music relates to people and stories.", type: "Connector" },
+      { text: "I’m an adventurer – I look for experiences that stretch me beyond my usual tastes.", type: "Adventurer" }
+    ]
+  },
+  {
+    title: "If the Art of Paper evening were a journey, what role are you most likely to play?",
+    sub: "Imagine the concert as a small expedition.",
+    micro: {
+      Listener: "You hold the quiet center.",
+      Seeker: "You keep track of the map.",
+      Connector: "You keep an eye on the group.",
+      Adventurer: "You keep pushing toward the horizon."
+    },
+    options: [
+      { text: "The person who notices the subtle shifts in light, sound, and feeling along the way.", type: "Listener" },
+      { text: "The person who remembers the route, the references, and how each part connects.", type: "Seeker" },
+      { text: "The person who checks in on how everyone is doing and shares observations.", type: "Connector" },
+      { text: "The person who says, “What if we try going there?” when there’s an unknown path.", type: "Adventurer" }
+    ]
+  }
+];
+
+const results = {
+  Listener: {
+    typeName: "Deep Listener",
+    tagline: "Atmosphere · Sensitivity · Inner Focus",
+    description:
+      "For you, “The Art of Paper” within the BFO Chamber Series is a chance to enter a carefully shaped atmosphere. You are moved by small details: the way a flute line hangs in the air, how Crumb’s fragile sounds echo the textures of paper, how Bach’s counterpoint settles gently into the Boston Athenæum’s acoustics.",
+    suggestions: [
+      "On concert day, consider arriving 20–30 minutes early so you can walk the exhibit slowly and let your nervous system downshift before the first note.",
+      "Choose a seat that feels slightly sheltered but close enough to see the players’ hands and faces – a side seat near the front can be perfect.",
+      "During pieces like Eleven Echoes of Autumn, give yourself permission to close your eyes for a few phrases and simply notice color, distance, and silence.",
+      "If the reception feels overwhelming, it is completely fine to step aside, journal a few impressions, or share one quiet reflection with a single person instead of many."
+    ]
+  },
+  Seeker: {
+    typeName: "Pattern Seeker",
+    tagline: "Curiosity · Structure · Concept",
+    description:
+      "For you, this BFO Chamber Series program is a curated system of ideas. You are drawn to how Claire Van Vliet’s artist books, the Athenæum’s architecture, and this particular sequence of Bach, Crumb, and others fit together. You enjoy tracing lines between pages, scores, and program order.",
+    suggestions: [
+      "On concert day, arrive with enough time to skim the program notes and, if possible, glance at a few of Van Vliet’s works before the music begins.",
+      "Pick a seat with a clear view of both the ensemble and the room – you’ll enjoy seeing how the performance sits inside the larger spatial “design.”",
+      "During the Crumb, try listening once for registration of sound color, and once for the way motives move between instruments, like lines moving across a page.",
+      "In the dialogue or reception, you might ask one focused question about how the program was structured – your curiosity can help others notice those layers too."
+    ]
+  },
+  Connector: {
+    typeName: "Social Connector",
+    tagline: "Relationship · Story · Shared Space",
+    description:
+      "For you, the BFO Chamber Series at the Boston Athenæum is a live conversation. You care about what it means for people to gather around books, sound, and ideas in one room. You are attentive to body language on stage, reactions in the audience, and the stories that people bring into and out of the space.",
+    suggestions: [
+      "On concert day, consider inviting a friend who might not normally attend a concert like this and ask them what they hope the evening will feel like.",
+      "Sit somewhere in the middle or gently toward the front of the audience, where you can feel both the performers’ energy and the room’s collective response.",
+      "During the dialogue, it could be powerful for you to share a short reflection or question that connects your experience to what others might be feeling.",
+      "Use the reception as an opportunity to speak with at least one new person or musician – a simple “What stayed with you most?” can open a memorable exchange."
+    ]
+  },
+  Adventurer: {
+    typeName: "Bold Adventurer",
+    tagline: "Risk · Discovery · Future-Facing",
+    description:
+      "For you, this BFO Chamber Series event is a prototype for what classical music can become. You are energized by extended techniques, unconventional framing, and the idea that a historic library can host a program that feels genuinely new. Crumb’s Eleven Echoes of Autumn is not just a piece – it is a portal.",
+    suggestions: [
+      "On concert day, you might experiment with a slightly unusual seat – a side angle or balcony (if available) that shifts how sound, artwork, and architecture line up.",
+      "Lean into the most unfamiliar moments of the program; notice exactly when you feel your expectations being challenged, and treat that as a valuable signal.",
+      "If there is a Q&A or informal conversation, consider asking about the boldest risk in planning this event – your question can encourage more experiments in the future.",
+      "After the concert, take a moment to imagine one new format or collaboration you’d love BFO to try next, and share that idea through a survey or quick email – organizations need listeners like you."
+    ]
+  }
+};
+
+let currentIndex = -1; // -1 = start
+let scores = { Listener: 0, Seeker: 0, Connector: 0, Adventurer: 0 };
+let selectedType = null;
+const root = document.getElementById("quiz-root");
+
+function renderStart() {
+  currentIndex = -1;
+  root.innerHTML = `
+    <div class="top-row">
+      <div class="title-block">
+        <div class="badge">Boston Festival Orchestra · Chamber Series</div>
+        <h1>The Art of Paper · Concert Personality Quiz</h1>
+        <p>
+          An interactive, pre-concert questionnaire designed for the Boston Festival Orchestra Chamber Series at the Boston Athenæum. 
+          It maps how you naturally meet this program — through atmosphere, ideas, people, or risk — while quietly gathering audience insight.
+        </p>
+      </div>
+      <div class="series-chip">BFO · Pre-Concert Engagement</div>
+    </div>
+
+    <div class="hero-center">
+      <div class="hero-marker">Before you take your seat</div>
+      <div class="hero-title">How will you experience “The Art of Paper”?</div>
+      <p class="hero-sub">
+        Twenty brief questions about how you listen, how you found this event, and what you hope the evening will feel like. 
+        At the end, you’ll receive a personalized set of suggestions for shaping your concert night.
+      </p>
+      <p class="hero-sub" style="font-size:11px;margin-top:4px;">
+        This prototype was created with Generative AI in collaboration with an arts administration student, 
+        as part of an exploration of digital audience engagement.
+      </p>
+      <button class="btn-main" style="margin-top:18px;" onclick="goNext()">
+        Start the quiz
+      </button>
+    </div>
+
+    <div class="footer-line">
+      BFO Chamber Series · The Art of Paper · Boston Athenæum – audience engagement prototype.
+    </div>
+  `;
+}
+
+function renderQuestion() {
+  const total = questions.length;
+  const q = questions[currentIndex];
+  const progressPercent = (currentIndex / total) * 100;
+
+  root.innerHTML = `
+    <div class="top-row">
+      <div class="title-block">
+        <div class="badge">BFO Chamber Series · Question ${currentIndex + 1}</div>
+        <h1>The Art of Paper – Audience & Personality</h1>
+        <p>
+          Answer with your first instinct — each choice helps us understand both your listening style 
+          and how you meet this particular program in this historic library space.
+        </p>
+      </div>
+      <div class="series-chip">Progress ${currentIndex + 1} / ${total}</div>
+    </div>
+
+    <h2 class="question-title">${q.title}</h2>
+    <div class="question-sub">${q.sub}</div>
+
+    <div class="options">
+      ${q.options
+        .map(
+          (opt, index) => `
+        <button class="option-btn" data-index="${index}">
+          <span class="bullet">${String.fromCharCode(65 + index)}</span>
+          <span class="text">${opt.text}</span>
+        </button>
+      `
+        )
+        .join("")}
+    </div>
+
+    <div class="micro-feedback" id="micro-feedback"></div>
+
+    <div class="bottom-row">
+      <div class="progress-area">
+        <div class="progress-text">Question ${currentIndex + 1} of ${total}</div>
+        <div class="progress-bar-container">
+          <div class="progress-bar-fill" style="width:${progressPercent}%;"></div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <button class="btn-ghost" onclick="backOne()" ${currentIndex === 0 ? "disabled style='opacity:0.4;cursor:default;'" : ""}>
+          ← Back
+        </button>
+        <button class="btn-main" id="next-btn" disabled>
+          ${currentIndex + 1 === total ? "See my result" : "Next"}
+        </button>
+      </div>
+    </div>
+  `;
+
+  const buttons = document.querySelectorAll(".option-btn");
+  const microBox = document.getElementById("micro-feedback");
+
+  buttons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      buttons.forEach((b) => b.classList.remove("selected"));
+      btn.classList.add("selected");
+      const i = parseInt(btn.getAttribute("data-index"));
+      selectedType = questions[currentIndex].options[i].type;
+
+      const micro = questions[currentIndex].micro[selectedType];
+      microBox.textContent = micro;
+      microBox.classList.add("show");
+
+      document.getElementById("next-btn").disabled = false;
+    });
+  });
+
+  document.getElementById("next-btn").addEventListener("click", () => {
+    if (!selectedType) return;
+    scores[selectedType] += 1;
+    selectedType = null;
+    goNext();
+  });
+}
+
+function goNext() {
+  if (currentIndex === -1) {
+    currentIndex = 0;
+    renderQuestion();
+  } else if (currentIndex < questions.length - 1) {
+    currentIndex++;
+    renderQuestion();
+  } else {
+    renderResult();
+  }
+}
+
+function backOne() {
+  if (currentIndex <= 0) return;
+  currentIndex--;
+  renderQuestion();
+}
+
+function renderResult() {
+  let winner = "Listener";
+  let maxScore = -1;
+  for (const key in scores) {
+    if (scores[key] > maxScore) {
+      maxScore = scores[key];
+      winner = key;
+    }
+  }
+  const r = results[winner];
+
+  const shareText =
+    "My BFO Chamber Series Art of Paper concert personality: " +
+    r.typeName +
+    " – " +
+    r.tagline +
+    ".";
+
+  root.innerHTML = `
+    <div class="top-row">
+      <div class="title-block">
+        <div class="badge">BFO Chamber Series · Result</div>
+        <h1>Your Art of Paper Concert Personality</h1>
+        <p>
+          Use this as a quiet guide for concert day – and as a way to talk with friends or family about how 
+          different listeners experience the same program in the Boston Athenæum.
+        </p>
+      </div>
+      <div class="series-chip">Audience Segment Prototype</div>
+    </div>
+
+    <div>
+      <div class="result-header-label">Result · Music Personality</div>
+      <div class="result-main-title">${r.typeName}</div>
+      <span class="result-type-pill">${r.tagline}</span>
+    </div>
+
+    <p style="margin-top:14px;">${r.description}</p>
+
+    <div class="highlight-box">
+      <strong>For “The Art of Paper” at the Boston Athenæum:</strong><br/>
+      These concert-day suggestions are tuned to your quiz result within the BFO Chamber Series context.
+    </div>
+
+    <div class="tips-title">How to shape a great experience for yourself:</div>
+    <ul class="tips-list">
+      ${r.suggestions.map(s => `<li>${s}</li>`).join("")}
+    </ul>
+
+    <div class="small-note">
+      In a real deployment, your (anonymous) responses would also help BFO understand how people discover this series, 
+      when they prefer to arrive, how they feel about experimental sound, and what kind of framing they need. 
+      This prototype was co-designed with Generative AI as part of a graduate arts administration project.
+    </div>
+
+    <div class="bottom-row" style="margin-top:18px;">
+      <button class="btn-main" onclick="restart()">Restart quiz</button>
+      <button class="btn-ghost" onclick="copyShare('${shareText.replace(/'/g, "\\'")}')">
+        Copy brief summary
+      </button>
+    </div>
+
+    <div class="footer-line">
+      Boston Festival Orchestra · Chamber Series · The Art of Paper – audience engagement prototype
+      · Designed by Anqi He with Generative AI assistance.
+    </div>
+  `;
+}
+
+function copyShare(text) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text)
+      .then(() => alert("Copied! You can paste this into a message, email, or reflection document."))
+      .catch(() => alert("Copy failed, but you can still select and copy manually."));
+  } else {
+    alert("Your browser does not support automatic copy, but you can select the text manually.");
+  }
+}
+
+function restart() {
+  scores = { Listener: 0, Seeker: 0, Connector: 0, Adventurer: 0 };
+  selectedType = null;
+  currentIndex = -1;
+  renderStart();
+}
+
+renderStart();
+</script>
+</body>
+</html>
